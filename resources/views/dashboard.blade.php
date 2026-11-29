@@ -431,6 +431,119 @@
         .stats-row { grid-template-columns: 1fr; }
         .menu-grid { grid-template-columns: 1fr; }
     }
+
+    /* Perbaikan tata letak (warna tidak diubah) */
+    .dash-hero-inner { align-items: flex-start; }
+    .dash-hero-copy { max-width: 720px; }
+    .badge-role { flex-shrink: 0; margin-top: 2px; white-space: nowrap; }
+
+    .stats-row {
+        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        align-items: stretch;
+    }
+    .stat-card { min-height: 94px; }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    }
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+    .menu-card { min-height: 158px; }
+    .box { min-width: 0; }
+    .profile-card { flex-wrap: wrap; }
+
+    /* Bendahara: kartu validasi pembayaran menjadi aksi utama */
+    .role-bendahara .menu-grid > .menu-card:first-child {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+        min-height: 0;
+    }
+    .role-bendahara .menu-grid > .menu-card:first-child > div:first-child {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex: 1;
+        min-width: 0;
+    }
+    .role-bendahara .menu-grid > .menu-card:first-child .menu-card-top {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    .role-bendahara .menu-grid > .menu-card:first-child .menu-desc { margin-bottom: 0; }
+    .role-bendahara .menu-grid > .menu-card:first-child .menu-action {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1180px) {
+        .content-grid { grid-template-columns: 1fr; }
+        .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+        .dash-hero-inner { flex-direction: column; gap: 12px; }
+        .dash-hero-copy { max-width: 100%; }
+        .badge-role { margin-top: 0; }
+        .role-bendahara .menu-grid > .menu-card:first-child {
+            grid-column: auto;
+            flex-direction: column;
+            align-items: stretch;
+            min-height: 158px;
+        }
+        .role-bendahara .menu-grid > .menu-card:first-child > div:first-child { display: block; }
+        .role-bendahara .menu-grid > .menu-card:first-child .menu-card-top { margin-bottom: 12px; }
+        .role-bendahara .menu-grid > .menu-card:first-child .menu-desc { margin-bottom: 14px; }
+    }
+    @media (max-width: 640px) {
+        .stats-row { grid-template-columns: 1fr; }
+        .menu-grid { grid-template-columns: 1fr; }
+        .stat-card { min-height: 0; }
+    }
+
+    /* Kartu lebih proporsional: jarak, tinggi, dan hierarki isi */
+    .stat-card {
+        padding: 20px 22px;
+        gap: 14px;
+        border-radius: 16px;
+    }
+    .stat-icon { width: 48px; height: 48px; border-radius: 12px; }
+    .stat-data {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+    }
+    .stat-data .lbl { margin-top: 0; line-height: 1.3; }
+
+    .menu-card {
+        padding: 18px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+    .menu-card > div:first-child { min-width: 0; }
+    .menu-card-top { gap: 12px; }
+    .menu-emoji { width: 44px; height: 44px; font-size: 22px; border-radius: 10px; }
+    .menu-title { line-height: 1.25; }
+    .menu-desc { line-height: 1.45; }
+    .menu-action { margin-top: auto; }
+
+    .box { padding: 24px; border-radius: 16px; }
+    .box-title { margin-bottom: 6px; }
+    .box-desc { margin-bottom: 20px; }
+    .profile-card { padding: 14px; gap: 14px; }
+    .profile-avatar { width: 48px; height: 48px; font-size: 18px; }
+    .profile-info { min-width: 0; }
+    .detail-table td { padding: 9px 0; }
+    .detail-table td:first-child { width: 36%; }
+
+    .role-bendahara .menu-grid > .menu-card:first-child {
+        padding: 20px 22px;
+        gap: 20px;
+    }
+    .role-bendahara .menu-grid > .menu-card:first-child .menu-action { margin-top: 0; }
 </style>
 @endpush
 
@@ -450,7 +563,7 @@
 
     <section class="dash-hero">
         <div class="container dash-hero-inner">
-            <div>
+            <div class="dash-hero-copy">
                 <h1>Halo, {{ $user->nama }}! 👋</h1>
                 <p>{{ $roleInfo['desc'] }}</p>
             </div>
@@ -460,7 +573,7 @@
         </div>
     </section>
 
-    <div class="container main-wrap">
+    <div class="container main-wrap role-{{ $user->level }}">
         {{-- Ringkasan Statistik --}}
         <div class="stats-row">
             @foreach ($stats as $label => $value)

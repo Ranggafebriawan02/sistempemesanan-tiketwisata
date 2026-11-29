@@ -18,7 +18,7 @@
             --success: #008a05;
             --radius-sm: 8px;
             --radius: 14px;
-            --radius-lg: 20px;
+            --radius-lg: 16px;
             --radius-full: 9999px;
             --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
             --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
@@ -190,7 +190,7 @@
         }
         .card-head {
             padding: 20px 24px; border-bottom: 1px solid #f0f0f0;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
         }
         .card-head h2 {
             font-family: 'Outfit', sans-serif;
@@ -198,9 +198,10 @@
             font-weight: 800;
             color: #222222;
             letter-spacing: -.01em;
+            line-height: 1.2;
         }
-        .card-head p { font-size: 12.5px; color: #717171; margin-top: 3px; }
-        .card-body { padding: 24px; }
+        .card-head p { font-size: 12.5px; color: #717171; margin-top: 5px; }
+        .card-body { padding: 22px 24px; }
 
         /* Table Styling */
         .table-wrap { overflow-x: auto; }
@@ -208,10 +209,11 @@
         table.data thead th {
             text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
             color: #717171; font-weight: 800;
-            padding: 12px 16px; background: #fafafa; border-bottom: 1px solid #ebebeb;
+            padding: 12px 18px; background: #fafafa; border-bottom: 1px solid #ebebeb;
             white-space: nowrap;
+            position: sticky; top: 0; z-index: 2;
         }
-        table.data tbody td { padding: 14px 16px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
+        table.data tbody td { padding: 13px 18px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
         table.data tbody tr:hover { background: #fafafa; }
         table.data tbody tr:last-child td { border-bottom: 0; }
         .thumb { width: 64px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid #e0e0e0; display: block; }
@@ -219,8 +221,8 @@
             width: 64px; height: 46px; border-radius: 10px; border: 1px dashed #cccccc;
             display: grid; place-items: center; font-size: 9.5px; color: #888888; background: #f7f7f7;
         }
-        .cell-title { font-weight: 700; color: #222222; }
-        .cell-sub { font-size: 11.5px; color: #717171; margin-top: 2px; }
+        .cell-title { font-weight: 700; color: #222222; line-height: 1.3; }
+        .cell-sub { font-size: 11.5px; color: #717171; margin-top: 2px; line-height: 1.35; }
         .money { font-weight: 800; color: #222222; white-space: nowrap; font-family: 'Outfit', sans-serif; }
         .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -250,7 +252,7 @@
 
         /* Empty state */
         .empty {
-            padding: 50px 20px; text-align: center; color: #717171; font-size: 13.5px;
+            padding: 44px 20px; text-align: center; color: #717171; font-size: 13.5px;
         }
 
         /* Pagination */
@@ -329,7 +331,7 @@
         /* Report Stats Row (Airbnb Scandinavian Cards) */
         .report-stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
             gap: 18px;
             margin-bottom: 22px;
         }
@@ -342,6 +344,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+            min-height: 94px;
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .stat-card:hover {

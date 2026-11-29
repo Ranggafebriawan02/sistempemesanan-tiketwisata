@@ -207,15 +207,76 @@
         border-radius: 50%;
         animation: spin 0.6s linear infinite;
     }
+
+    /* Penyesuaian tata letak: filter lebih terarah, tabel lebih lega (warna tetap) */
+    .filter-card { margin-bottom: 20px; }
+    .filter-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        color: #717171;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+    .filter-row-top + .filter-label {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px dashed #ebebeb;
+    }
+    .filter-row-top { align-items: flex-end; }
+    .filter-row-bottom {
+        align-items: flex-start;
+        padding-top: 0;
+        border-top: 0;
+    }
+    .search-input-wrap { flex: 0 1 320px; }
+    .custom-period-box { justify-content: flex-end; }
+
+    @media (max-width: 900px) {
+        .filter-row-top,
+        .filter-row-bottom {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .search-input-wrap {
+            width: 100%;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        .custom-period-box { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+        .filter-row-top + .filter-label { margin-top: 12px; padding-top: 12px; }
+        .custom-period-box select,
+        .custom-period-box input { max-width: 100%; }
+    }
+
+    /* Kontrol filter khusus halaman ini (gaya kartu mengikuti panel-style) */
+    .filter-container { gap: 12px; }
+    .filter-tabs { align-items: center; }
+    .filter-tab { padding: 8px 14px; }
+    .filter-tab .count { min-width: 22px; text-align: center; }
+    .search-input-wrap input { min-height: 38px; }
+    .period-tabs { align-items: center; }
+    .custom-period-box { gap: 10px; }
+    .custom-period-box select,
+    .custom-period-box input { min-height: 34px; }
 </style>
 @endpush
 
 @section('content')
     <!-- Filter Card: Status + Periode + Pencarian Realtime Ajax -->
-    <div class="card" style="margin-bottom: 20px;">
+    <div class="card filter-card">
+        <div class="card-head">
+            <div>
+                <h2>Filter &amp; Pencarian</h2>
+                <p>Atur status pembayaran dan periode data yang ingin dilihat.</p>
+            </div>
+        </div>
         <div class="card-body">
             <div class="filter-container">
                 <!-- Baris Atas: Tabs Status & Kolom Pencarian Ajax -->
+                <span class="filter-label">Status Pembayaran</span>
                 <div class="filter-row-top">
                     @php
                         $tabs = [
@@ -250,19 +311,15 @@
                 </div>
 
                 <!-- Baris Bawah: Filter Periode (Hari Ini, Seminggu Kemarin, Bulan, Tahun, Rentang Kustom) -->
+                <span class="filter-label">📅 Periode Data</span>
                 <div class="filter-row-bottom">
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                        <span style="font-size:12px; font-weight:800; color:#717171; text-transform:uppercase; letter-spacing:.05em;">
-                            📅 Periode:
-                        </span>
-                        <div class="period-tabs" id="periodFilterTabs">
-                            <button type="button" data-period="semua" class="period-tab {{ $periode === 'semua' ? 'active' : '' }}">Semua Waktu</button>
-                            <button type="button" data-period="hari_ini" class="period-tab {{ $periode === 'hari_ini' ? 'active' : '' }}">Hari Ini</button>
-                            <button type="button" data-period="seminggu" class="period-tab {{ $periode === 'seminggu' ? 'active' : '' }}">Seminggu Kemarin</button>
-                            <button type="button" data-period="bulan" class="period-tab {{ $periode === 'bulan' ? 'active' : '' }}">Per Bulan</button>
-                            <button type="button" data-period="tahun" class="period-tab {{ $periode === 'tahun' ? 'active' : '' }}">Per Tahun</button>
-                            <button type="button" data-period="kustom" class="period-tab {{ $periode === 'kustom' ? 'active' : '' }}">Rentang Tanggal</button>
-                        </div>
+                    <div class="period-tabs" id="periodFilterTabs">
+                        <button type="button" data-period="semua" class="period-tab {{ $periode === 'semua' ? 'active' : '' }}">Semua Waktu</button>
+                        <button type="button" data-period="hari_ini" class="period-tab {{ $periode === 'hari_ini' ? 'active' : '' }}">Hari Ini</button>
+                        <button type="button" data-period="seminggu" class="period-tab {{ $periode === 'seminggu' ? 'active' : '' }}">Seminggu Kemarin</button>
+                        <button type="button" data-period="bulan" class="period-tab {{ $periode === 'bulan' ? 'active' : '' }}">Per Bulan</button>
+                        <button type="button" data-period="tahun" class="period-tab {{ $periode === 'tahun' ? 'active' : '' }}">Per Tahun</button>
+                        <button type="button" data-period="kustom" class="period-tab {{ $periode === 'kustom' ? 'active' : '' }}">Rentang Tanggal</button>
                     </div>
 
                     <!-- Input Sub-Periode (Tampil dinamis sesuai opsi) -->
@@ -339,7 +396,7 @@
             </div>
         </div>
 
-        <div class="card-body" id="paginationArea" style="padding-top:0;">
+        <div class="card-body" id="paginationArea">
             {{ $pemesanan->links('pagination.simple') }}
         </div>
     </div>

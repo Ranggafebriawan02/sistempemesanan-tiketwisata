@@ -506,6 +506,7 @@
             }
         }
     </style>
+    @include('partials.micro-interactions-css')
     @stack('styles')
 </head>
 <body>
@@ -556,7 +557,7 @@
                     <a href="{{ route('login') }}" class="btn btn-outline btn-sm">Masuk</a>
                     <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar Akun</a>
                 @endauth
-                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka menu">&#9776;</button>
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka menu" aria-controls="navLinks" aria-expanded="false">&#9776;</button>
             </div>
         </div>
     </header>
@@ -575,7 +576,7 @@
         @yield('content')
     </main>
 
-    <footer class="footer">
+    <footer class="footer" id="kontak">
         <div class="container">
             <div class="footer-grid">
                 <div>
@@ -612,34 +613,40 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
-        // Inisialisasi Lenis Smooth Scroll
+        const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        // Inisialisasi Lenis Smooth Scroll (dinonaktifkan untuk prefers-reduced-motion)
         let lenis;
+        window.lenis = null;
         try {
-            lenis = new Lenis({
-                duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                smoothWheel: true,
-                touchMultiplier: 1.5,
-                infinite: false
-            });
-
-            // Integrasi Lenis dengan GSAP ScrollTrigger
-            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-
-                lenis.on('scroll', ScrollTrigger.update);
-
-                gsap.ticker.add((time) => {
-                    lenis.raf(time * 1000);
+            if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+                lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    touchMultiplier: 1.5,
+                    infinite: false
                 });
+                window.lenis = lenis;
 
-                gsap.ticker.lagSmoothing(0);
-            } else {
-                function raf(time) {
-                    lenis.raf(time);
+                // Integrasi Lenis dengan GSAP ScrollTrigger
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    lenis.on('scroll', ScrollTrigger.update);
+
+                    gsap.ticker.add((time) => {
+                        lenis.raf(time * 1000);
+                    });
+
+                    gsap.ticker.lagSmoothing(0);
+                } else {
+                    function raf(time) {
+                        lenis.raf(time);
+                        requestAnimationFrame(raf);
+                    }
                     requestAnimationFrame(raf);
                 }
-                requestAnimationFrame(raf);
             }
         } catch (e) {
             console.warn('Lenis gagal diinisialisasi:', e);
@@ -654,7 +661,7 @@
                 splitWordsPreserveHtml(elem);
 
                 const words = elem.querySelectorAll('.reveal-word');
-                if (words.length > 0 && typeof gsap !== 'undefined') {
+                if (words.length > 0 && typeof gsap !== 'undefined' && !prefersReducedMotion) {
                     gsap.fromTo(words, 
                         {
                             y: '115%',
@@ -723,5 +730,6 @@
         }
     </script>
     @stack('scripts')
+    @include('partials.micro-interactions-js')
 </body>
 </html>
