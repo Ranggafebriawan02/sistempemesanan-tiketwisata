@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\PemesananController as AdminPemesananController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Bendahara\PembayaranController;
 use App\Http\Controllers\Konsumen\PemesananController as KonsumenPemesananController;
+use App\Http\Controllers\Konsumen\ProfilController;
 use App\Http\Controllers\Laporan\LaporanController;
 use Illuminate\Support\Facades\Route;
 
@@ -72,6 +73,9 @@ Route::middleware(['auth', 'role:admin,bendahara,direktur'])
 Route::middleware(['auth', 'role:konsumen'])
     ->name('konsumen.')
     ->group(function () {
+        Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+        Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+
         Route::get('/pesanan', [KonsumenPemesananController::class, 'index'])->name('pemesanan.index');
         Route::get('/paket-wisata/{paket}/pesan', [KonsumenPemesananController::class, 'create'])->name('pemesanan.create');
         Route::post('/paket-wisata/{paket}/pesan', [KonsumenPemesananController::class, 'store'])->name('pemesanan.store');

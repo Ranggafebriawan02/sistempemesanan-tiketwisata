@@ -532,6 +532,7 @@
                     <li class="nav-mobile-only"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                     @if (auth()->user()->isKonsumen())
                         <li><a href="{{ route('konsumen.pemesanan.index') }}">Perjalanan Saya</a></li>
+                        <li><a href="{{ route('konsumen.profil.edit') }}">Profil Saya</a></li>
                     @endif
                 @endauth
                 <li><a href="{{ route('home') }}#tentang">Tentang</a></li>

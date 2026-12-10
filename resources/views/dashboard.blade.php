@@ -412,6 +412,14 @@
         text-align: right;
     }
 
+    .profile-actions {
+        margin-top: 16px;
+    }
+    .profile-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
     .info-banner {
         margin-top: 20px;
         background: #f0fdfa;
@@ -621,6 +629,17 @@
                             </div>
                             <div class="menu-action">Buka Pesanan &rarr;</div>
                         </a>
+
+                        <a href="{{ route('konsumen.profil.edit') }}" class="menu-card">
+                            <div>
+                                <div class="menu-card-top">
+                                    <div class="menu-emoji">👤</div>
+                                    <div class="menu-title">Profil Saya</div>
+                                </div>
+                                <div class="menu-desc">Perbarui nama, email, nomor HP, alamat, dan password akun Anda.</div>
+                            </div>
+                            <div class="menu-action">Ubah Profil &rarr;</div>
+                        </a>
                     @endif
 
                     @if ($user->isAdmin())
@@ -762,6 +781,12 @@
                         <td>{{ $user->created_at ? $user->created_at->translatedFormat('d F Y') : '-' }}</td>
                     </tr>
                 </table>
+
+                @if ($user->isKonsumen())
+                    <div class="profile-actions">
+                        <a href="{{ route('konsumen.profil.edit') }}" class="btn btn-outline btn-block">Ubah Profil &amp; Password</a>
+                    </div>
+                @endif
 
                 <div class="info-banner">
                     <strong>💡 Tips Cepat:</strong><br>
