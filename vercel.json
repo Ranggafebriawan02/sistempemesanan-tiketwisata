@@ -41,7 +41,7 @@
     "DB_PORT": "4000",
     "DB_DATABASE": "test",
     "DB_USERNAME": "2TFaFUtP4xQe1bZ.root",
-    "DB_PASSWORD": "8toum6qzXJMQpCpL",
+    "DB_PASSWORD": "F03dKJuH0b9PjZTL",
     "MYSQL_ATTR_SSL_CA": "/etc/pki/tls/certs/ca-bundle.crt"
   }
 }
